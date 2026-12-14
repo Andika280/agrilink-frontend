@@ -1,0 +1,295 @@
+/* ==================== LAYOUT UTAMA CUACA ==================== */
+.cuaca-page {
+  position: relative;
+  min-height: calc(100vh - 70px);
+  box-sizing: border-box;
+  background-color: var(--primary-dark, #1b5e20);
+}
+
+.cuaca-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.cuaca-bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.9;
+}
+
+.cuaca-overlay::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    to right,
+    rgba(27, 94, 32, 0.9),
+    rgba(21, 67, 25, 0.6)
+  );
+}
+
+.cuaca-container {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: 2rem 1.5rem 2.5rem 1.5rem;
+  box-sizing: border-box;
+}
+
+.cuaca-page .page-header {
+  color: var(--white, #ffffff);
+  text-align: left;
+  width: 100%;
+  padding: 0;
+  height: auto;
+  min-height: unset;
+  margin-bottom: 1.5rem;
+}
+
+.cuaca-page .page-header h1 {
+  color: var(--white, #ffffff);
+  font-size: 3.5rem;
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+}
+
+.cuaca-page .page-header p {
+  color: var(--white, #ffffff);
+  font-size: 1.25rem;
+  opacity: 0.9;
+}
+
+.cuaca-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  overflow: visible;
+}
+
+.weather-dashboard {
+  background-color: var(--white, #ffffff);
+  padding: 3rem;
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  border: none;
+  box-shadow: var(--shadow-lg);
+  border-radius: var(--radius-lg, 16px);
+  margin-top: 0;
+  flex-shrink: 0;
+}
+
+.weather-main-info {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3rem;
+  flex-wrap: wrap;
+}
+
+.weather-icon-large {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.weather-icon-large i {
+  font-size: 80px;
+  color: #f9a825;
+}
+
+.weather-icon-large img {
+  width: 100px;
+  height: 100px;
+  display: block;
+}
+
+.weather-update {
+  margin-top: 8px;
+  color: #2e7d32;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.weather-stats {
+  text-align: left;
+}
+
+.weather-temp {
+  font-size: 5rem;
+  font-weight: 800;
+  color: var(--primary-dark);
+  line-height: 1;
+}
+
+.weather-condition {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 0.5rem;
+}
+
+.weather-location {
+  color: var(--text-light);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1rem;
+}
+
+.weather-location i {
+  color: #d32f2f;
+}
+
+.weather-details-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+}
+
+.detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.detail-label {
+  font-size: 0.85rem;
+  color: var(--text-light);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.detail-value {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.recommendations-section {
+  margin-top: 0.5rem;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.section-title {
+  font-size: 1.75rem;
+  margin-bottom: 1rem;
+  text-align: center;
+  color: var(--white, #ffffff);
+  flex-shrink: 0;
+}
+
+.tanam-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  overflow: visible;
+  padding: 1.5rem 0.5rem;
+  align-items: stretch;
+}
+
+.tanam-card {
+  display: flex;
+  padding: 1.2rem;
+  gap: 1.5rem;
+  align-items: flex-start;
+  text-align: left;
+  background: var(--white, #ffffff);
+  border-radius: var(--radius-lg, 12px);
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.tanam-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+.tanam-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  flex-shrink: 0;
+}
+
+.tanam-info {
+  width: 100%;
+}
+
+.tanam-info h3 {
+  margin-bottom: 0.5rem;
+  font-size: 1.25rem;
+}
+
+.tanam-info p {
+  font-size: 0.9rem;
+  color: var(--text-light);
+  line-height: 1.5;
+}
+
+@media (max-width: 768px) {
+  .cuaca-container {
+    padding: 3rem 1.25rem;
+    gap: 2.5rem;
+  }
+
+  .cuaca-page .page-header {
+    text-align: center;
+    margin-bottom: 0;
+  }
+
+  .cuaca-page .page-header h1 {
+    font-size: 2.5rem;
+  }
+
+  .cuaca-page .page-header p {
+    font-size: 1.1rem;
+  }
+
+  .weather-dashboard {
+    padding: 2rem;
+    gap: 2rem;
+  }
+
+  .weather-main-info {
+    gap: 1.5rem;
+  }
+
+  .weather-temp {
+    font-size: 4rem;
+  }
+
+  .weather-icon-large i {
+    font-size: 4rem;
+  }
+
+  .tanam-grid {
+    grid-template-columns: 1fr;
+  }
+}
