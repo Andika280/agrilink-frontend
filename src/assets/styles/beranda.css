@@ -1,18 +1,14 @@
 /* --- Konfigurasi Background & Overlay --- */
 .marketplace-page {
   position: relative;
-  min-height: calc(100vh - 70px);
-  z-index: 1;
+  min-height: 100vh;
+  padding-bottom: 4rem;
 }
 
 .marketplace-overlay {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
+  position: fixed;
+  inset: 0;
   z-index: -1;
-  overflow: hidden;
 }
 
 .marketplace-overlay::after {
