@@ -224,20 +224,32 @@ const Edukasi = () => {
   return (
     <section className="edukasi-page">
       <div className="edukasi-overlay">
-        <img src={BgEdukasi} alt="Edukasi Background" className="edukasi-bg-img" />
+        <img
+          src={BgEdukasi}
+          alt="Edukasi Background"
+          className="edukasi-bg-img"
+        />
       </div>
 
       <div className="edukasi-container container">
         <header
           className="page-header"
-          style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}
+          style={{
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            flexWrap: 'wrap',
+            gap: '1rem',
+          }}
         >
           <div>
             <h1>Pusat Video Edukasi</h1>
-            <p>Pelajari teknik terbaru dan manajemen bisnis pertanian secara gratis.</p>
+            <p>
+              Pelajari teknik terbaru dan manajemen bisnis pertanian secara gratis.
+            </p>
           </div>
 
-          {user && (
+          {user?.role === 'admin' && (
             <button className="btn-sell" onClick={() => handleOpenFormModal()}>
               <i className="bi bi-plus-lg"></i> Tambah Edukasi
             </button>
@@ -255,6 +267,7 @@ const Edukasi = () => {
                 onChange={(e) => setSearchTerm(e.target.value)}
               />
             </div>
+
             <div className="category-filters">
               {CATEGORIES.map((category) => (
                 <button
@@ -286,7 +299,11 @@ const Edukasi = () => {
                     style={{ cursor: 'pointer' }}
                     onClick={() => handleOpenDetail(item)}
                   >
-                    <img src={item.foto_url} alt={item.judul} className="card-img" />
+                    <img
+                      src={item.foto_url}
+                      alt={item.judul}
+                      className="card-img"
+                    />
 
                     <span className={`video-tag ${getTagClass(item.kategori)}`}>
                       {item.kategori}
@@ -312,11 +329,23 @@ const Edukasi = () => {
                         <i className="bi bi-person"></i> {item.penulis}
                       </span>
 
-                      <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
+                      <div
+                        style={{
+                          display: 'flex',
+                          gap: '0.5rem',
+                          alignItems: 'center',
+                        }}
+                      >
                         {item.video_url ? (
                           <button
                             className="btn btn-primary btn-sm"
-                            onClick={() => window.open(item.video_url, '_blank', 'noopener,noreferrer')}
+                            onClick={() =>
+                              window.open(
+                                item.video_url,
+                                '_blank',
+                                'noopener,noreferrer'
+                              )
+                            }
                           >
                             Tonton Sekarang
                           </button>
@@ -329,7 +358,7 @@ const Edukasi = () => {
                           </button>
                         )}
 
-                        {user && (
+                        {user?.role === 'admin' && (
                           <>
                             <button
                               className="btn btn-edit btn-sm"
@@ -357,13 +386,16 @@ const Edukasi = () => {
         </div>
       </div>
 
-      {/* Modal Detail Materi Edukasi */}
       {selectedEdukasi && (
         <div className="modal-overlay active" onClick={handleCloseDetail}>
-          <div className="modal-content detail-modal" onClick={(e) => e.stopPropagation()}>
+          <div
+            className="modal-content detail-modal"
+            onClick={(e) => e.stopPropagation()}
+          >
             <button className="close-btn" onClick={handleCloseDetail}>
               &times;
             </button>
+
             <div className="modal-detail-grid">
               <div className="detail-img-wrapper">
                 <img
@@ -372,15 +404,28 @@ const Edukasi = () => {
                   className="detail-img"
                 />
               </div>
+
               <div className="detail-info">
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
-                  <span className="category-tag">{selectedEdukasi.kategori}</span>
+                <div
+                  style={{
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
+                    marginBottom: '1rem',
+                  }}
+                >
+                  <span className="category-tag">
+                    {selectedEdukasi.kategori}
+                  </span>
                   <span style={{ fontSize: '0.85rem', color: '#666' }}>
-                    <i className="bi bi-calendar3"></i> {selectedEdukasi.createdAt}
+                    <i className="bi bi-calendar3"></i>{' '}
+                    {selectedEdukasi.createdAt}
                   </span>
                 </div>
 
-                <h2 style={{ marginBottom: '0.75rem' }}>{selectedEdukasi.judul}</h2>
+                <h2 style={{ marginBottom: '0.75rem' }}>
+                  {selectedEdukasi.judul}
+                </h2>
 
                 <div className="farmer-info" style={{ margin: '1rem 0' }}>
                   <p>
@@ -408,7 +453,9 @@ const Edukasi = () => {
 
                 <div className="detail-desc">
                   <h3>Materi Lengkap</h3>
-                  <p style={{ whiteSpace: 'pre-line' }}>{selectedEdukasi.konten}</p>
+                  <p style={{ whiteSpace: 'pre-line' }}>
+                    {selectedEdukasi.konten}
+                  </p>
                 </div>
 
                 {selectedEdukasi.video_url && (
@@ -419,7 +466,8 @@ const Edukasi = () => {
                     className="btn btn-primary"
                     style={{ width: '100%' }}
                   >
-                    <i className="bi bi-play-circle-fill"></i> Tonton Video Panduan
+                    <i className="bi bi-play-circle-fill"></i> Tonton Video
+                    Panduan
                   </a>
                 )}
               </div>
@@ -428,14 +476,19 @@ const Edukasi = () => {
         </div>
       )}
 
-      {/* Modal Tambah / Edit Materi Edukasi */}
       {isFormModalOpen && (
         <div className="modal-overlay active" onClick={handleCloseFormModal}>
           <div className="modal-content" onClick={(e) => e.stopPropagation()}>
             <button className="close-btn" onClick={handleCloseFormModal}>
               &times;
             </button>
-            <h2>{editingEdukasi ? 'Edit Materi Edukasi' : 'Tambah Materi Edukasi'}</h2>
+
+            <h2>
+              {editingEdukasi
+                ? 'Edit Materi Edukasi'
+                : 'Tambah Materi Edukasi'}
+            </h2>
+
             <form onSubmit={handleSubmit} className="upload-form">
               <div className="form-group">
                 <label>Judul Materi / Video</label>
@@ -451,12 +504,16 @@ const Edukasi = () => {
               <div className="form-row">
                 <div className="form-group">
                   <label>Kategori</label>
-                  <select name="kategori" defaultValue={editingEdukasi?.kategori || 'Teknik Tanam'}>
+                  <select
+                    name="kategori"
+                    defaultValue={editingEdukasi?.kategori || 'Teknik Tanam'}
+                  >
                     <option value="Teknik Tanam">Teknik Tanam</option>
                     <option value="Hama">Hama</option>
                     <option value="Bisnis">Bisnis</option>
                   </select>
                 </div>
+
                 <div className="form-group">
                   <label>Penulis / Narasumber</label>
                   <input
@@ -499,6 +556,7 @@ const Edukasi = () => {
                     placeholder="https://www.youtube.com/watch?v=..."
                   />
                 </div>
+
                 <div className="form-group">
                   <label>Sumber Referensi (Opsional)</label>
                   <input
@@ -511,11 +569,22 @@ const Edukasi = () => {
               </div>
 
               <div className="form-group">
-                <label>Gambar / Thumbnail {editingEdukasi && '(Kosongkan jika tidak ingin mengubah)'}</label>
-                <input type="file" name="foto" accept="image/jpeg,image/png,image/webp" />
+                <label>
+                  Gambar / Thumbnail{' '}
+                  {editingEdukasi && '(Kosongkan jika tidak ingin mengubah)'}
+                </label>
+                <input
+                  type="file"
+                  name="foto"
+                  accept="image/jpeg,image/png,image/webp"
+                />
               </div>
 
-              <button type="submit" className="btn btn-primary submit-btn" disabled={submitting}>
+              <button
+                type="submit"
+                className="btn btn-primary submit-btn"
+                disabled={submitting}
+              >
                 {submitting
                   ? 'Menyimpan...'
                   : editingEdukasi
@@ -527,7 +596,6 @@ const Edukasi = () => {
         </div>
       )}
 
-      {/* Modal Konfirmasi Hapus Edukasi */}
       {isConfirmOpen && (
         <div className="modal-overlay active" onClick={handleCloseConfirm}>
           <div
@@ -535,26 +603,53 @@ const Edukasi = () => {
             onClick={(e) => e.stopPropagation()}
             style={{ maxWidth: '400px', textAlign: 'center' }}
           >
-            <div style={{ fontSize: '3rem', color: '#c62828', marginBottom: '1rem' }}>
+            <div
+              style={{
+                fontSize: '3rem',
+                color: '#c62828',
+                marginBottom: '1rem',
+              }}
+            >
               <i className="bi bi-exclamation-triangle"></i>
             </div>
+
             <h2 style={{ marginBottom: '0.5rem' }}>Konfirmasi Hapus</h2>
             <p style={{ color: '#666', marginBottom: '2rem' }}>
-              Yakin ingin menghapus materi <strong>{edukasiToDelete?.judul}</strong> ini? Tindakan ini tidak dapat dibatalkan.
+              Yakin ingin menghapus materi{' '}
+              <strong>{edukasiToDelete?.judul}</strong> ini? Tindakan ini tidak
+              dapat dibatalkan.
             </p>
-            <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center' }}>
+
+            <div
+              style={{
+                display: 'flex',
+                gap: '1rem',
+                justifyContent: 'center',
+              }}
+            >
               <button
                 className="btn"
                 onClick={handleCloseConfirm}
-                style={{ background: '#e0e0e0', color: '#333', padding: '0.75rem 1.5rem', borderRadius: '8px' }}
+                style={{
+                  background: '#e0e0e0',
+                  color: '#333',
+                  padding: '0.75rem 1.5rem',
+                  borderRadius: '8px',
+                }}
                 disabled={submitting}
               >
                 Batal
               </button>
+
               <button
                 className="btn"
                 onClick={confirmDelete}
-                style={{ background: '#c62828', color: '#fff', padding: '0.75rem 1.5rem', borderRadius: '8px' }}
+                style={{
+                  background: '#c62828',
+                  color: '#fff',
+                  padding: '0.75rem 1.5rem',
+                  borderRadius: '8px',
+                }}
                 disabled={submitting}
               >
                 {submitting ? 'Menghapus...' : 'Hapus Materi'}
