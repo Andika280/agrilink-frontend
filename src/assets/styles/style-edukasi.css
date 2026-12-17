@@ -1,7 +1,6 @@
 .edukasi-page {
   position: relative;
   min-height: calc(100vh - 70px);
-  z-index: 1;
 }
 
 .edukasi-overlay {
